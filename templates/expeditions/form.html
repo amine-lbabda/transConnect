@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Expédition{% endblock %}
+{% block contenu %}
+  <section class="section-card form-card">
+    <div class="page-header">
+      <h1>Proposer une expédition</h1>
+    </div>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="d-flex gap-2 mt-4">
+        <button class="btn btn-brand" type="submit">Envoyer l'expédition</button>
+        <a class="btn btn-outline-secondary" href="{% url 'expeditions:liste' %}">Annuler</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}

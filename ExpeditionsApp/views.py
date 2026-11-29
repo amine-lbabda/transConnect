@@ -1,5 +1,17 @@
-from django.shortcuts import get_object_or_404, render
-from django.views.generic import DetailView, ListView
+from django.contrib.auth.mixins import LoginRequiredMixin
+
+# from django.shortcuts import get_object_or_404, render
+from django.urls import reverse_lazy
+from django.views.generic import (
+    CreateView,
+    DeleteView,
+    DetailView,
+    ListView,
+    UpdateView,
+)
+
+from EntrepriseApp.mixins import ChargeurRequisMixin
+from ExpeditionsApp.forms import ExpeditionForm
 
 # Create your views here.
 from .models import Expedition
@@ -50,3 +62,30 @@ class ExpeditionDetailView(DetailView):
         context = super().get_context_data(**kwargs)
         context["offres"] = self.object.offres.select_related("entreprise", "vehicule")
         return context
+    
+class ExpeditionsCreateView(ChargeurRequisMixin, CreateView):
+    model = Expedition
+    form_class = ExpeditionForm
+    template_name = "expeditions/form.html"
+    fields = "__all__"
+    success_url = reverse_lazy("expeditions:liste")
+
+
+class ExpeditionsListView(LoginRequiredMixin, ListView):
+    model = Expedition
+    template_name = "expeditions/list.html"
+    context_object_name = "expeditions"
+
+
+class ExpeditionsUpdateView(LoginRequiredMixin, UpdateView):
+    model = Expedition
+    template_name = "expeditions/form.html"
+    fields = "__all__"
+    success_url = reverse_lazy("expeditions:liste")
+
+
+class ExpeditionsDeleteView(LoginRequiredMixin, DeleteView):
+    model = Expedition
+    template_name = "expeditions/confirm_delete.html"
+    context_object_name = "expedition"
+    success_url = reverse_lazy("expeditions:liste")

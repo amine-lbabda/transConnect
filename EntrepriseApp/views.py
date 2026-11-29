@@ -9,7 +9,7 @@ from .models import *
 # Create your views here.
 
 
-class EntrepriseCreateView(CreateView):
+class EntrepriseCreateView(LoginRequiredMixin, CreateView):
     model = Entreprise
     template_name = "entreprises/form.html"
     fields = ("raison_social", "matricule_fiscal", "type_entreprise", "addresse")

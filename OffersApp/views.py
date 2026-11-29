@@ -1,8 +1,10 @@
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import ValidationError
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
+from EntrepriseApp.mixins import TransporteurRequisMixin
 from EntrepriseApp.models import Entreprise
 from ExpeditionsApp.models import Expedition
 from VehiculesApp.models import Vehicules
@@ -10,7 +12,7 @@ from VehiculesApp.models import Vehicules
 from .models import *
 
 
-class OffreCreateView(CreateView):
+class OffreCreateView(TransporteurRequisMixin, CreateView):
     model = Offres
     template_name = "offres/form.html"
     fields = ["expedition", "vehicule", "prix", "delai_jours"]  # noqa: RUF012
@@ -37,9 +39,7 @@ class OffreCreateView(CreateView):
         )
 
     def get_entreprise_courante(self):
-        return get_object_or_404(
-            Entreprise, pk=self.kwargs["id"], type_entreprise="transporteur"
-        )
+        return self.request.user.entreprise
 
 
 class OffresListView(ListView):
@@ -49,7 +49,7 @@ class OffresListView(ListView):
     context_object_name = "Offres"
 
 
-class OffresUpdateView(UpdateView):
+class OffresUpdateView(LoginRequiredMixin, UpdateView):
     model = Offres
     template_name = "offres/form.html"
     fields = ["expedition", "vehicule", "prix", "delai_jours"]  # noqa: RUF012
@@ -60,7 +60,7 @@ class OffresUpdateView(UpdateView):
         )
 
 
-class OffresDeleteView(DeleteView):
+class OffresDeleteView(LoginRequiredMixin, DeleteView):
     model = Offres
     template_name = "offres/confirm_delete.html"
     context_object_name = "Offre"

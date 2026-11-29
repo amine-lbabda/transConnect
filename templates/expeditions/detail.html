@@ -8,30 +8,42 @@
   </div>
   <section class="section-card mb-4">
     <ul class="detail-list">
-      <li><strong>Référence</strong><span>{{ expedition.reference }}</span></li>
-      <li><strong>Description</strong><span>{{ expedition.description }}</span></li>
-      <li><strong>Statut</strong><span>{{ expedition.statut }}</span></li>
-      <li><strong>Poids</strong><span>{{ expedition.poids_kg }} kg</span></li>
+      <li>
+        <strong>Référence</strong><span>{{ expedition.reference }}</span>
+      </li>
+      <li>
+        <strong>Description</strong><span>{{ expedition.description }}</span>
+      </li>
+      <li>
+        <strong>Statut</strong><span>{{ expedition.statut }}</span>
+      </li>
+      <li>
+        <strong>Poids</strong><span>{{ expedition.poids_kg }} kg</span>
+      </li>
     </ul>
   </section>
 
   <h2 class="h4 mb-3">Offres associées</h2>
   <section class="section-card">
-  <table class="table table-hover align-middle">
-    <thead>
-      <tr>
-        <th>Prix</th>
-        <th>Transporteur</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for offre in offres %}
+    <table class="table table-hover align-middle">
+      <thead>
         <tr>
-          <td>{{ offre.prix }}</td>
-          <td>{{ offre.entreprise.raison_social }}</td>
+          <th>Prix</th>
+          <th>Transporteur</th>
         </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        {% for offre in offres %}
+          <tr>
+            <td>{{ offre.prix }}</td>
+            <td>{{ offre.entreprise.raison_social }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
   </section>
+  {% if user.is_authenticated %}
+    <a class="btn btn-sm btn-outline-primary" href="{% url 'expeditions:update' expedition.pk %}">Modifier</a>
+    <a class="btn btn-sm btn-outline-danger" href="{% url 'expeditions:delete' expedition.pk %}">Supprimer</a>
+  {% endif %}
 {% endblock %}
