@@ -1,5 +1,5 @@
 from django.contrib import admin
-
+from django.contrib.auth.admin import UserAdmin
 from VehiculesApp.models import Vehicules
 
 from .models import Entreprise, Utilisateur
@@ -7,7 +7,10 @@ from .models import Entreprise, Utilisateur
 
 # Register your models here
 @admin.register(Utilisateur)
-class UtilisateurAdmin(admin.ModelAdmin):
+class UtilisateurAdmin(UserAdmin):
+    add_fieldsets = UserAdmin.add_fieldsets + (
+        ("Informations supplémentaires", {"fields": ("role", "telephone", "email")}),
+    )
     list_display = ("user_id", "username", "email", "role", "first_name", "last_name")
     list_filter = ("user_id", "created_at")
     search_fields = ("user_id", "email", "role")
@@ -17,7 +20,7 @@ class UtilisateurAdmin(admin.ModelAdmin):
     fieldsets = (
         (
             "Identité de l'utilisateur",
-            {
+            {   
                 "fields": (
                     "username",
                     "role",
@@ -39,6 +42,7 @@ class VehiculeInline(admin.TabularInline):
     model = Vehicules
     fields = ("immatriculation", "capacite_kg", "type_vehicules", "disponible")
     extra = 1
+
 
 class EntrepriseAdmin(admin.ModelAdmin):
     inlines = [VehiculeInline]  # noqa: RUF012

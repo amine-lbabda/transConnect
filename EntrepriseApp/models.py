@@ -58,8 +58,8 @@ class Utilisateur(AbstractUser):
             raise ValidationError("Limite des utilisateurs atteint !")
         return f"{prefix}{count_year:02d}"
 
-    def __str__(self):
-        return f"user_id:{self.user_id}\nemail:{self.email}\nrole:{self.role}\ntelephone:{self.telephone}\n"
+    # def __str__(self):
+    #     return f"user_id:{self.user_id}\nemail:{self.email}\nrole:{self.role}\ntelephone:{self.telephone}\n"
 
 
 class Entreprise(models.Model):

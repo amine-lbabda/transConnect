@@ -17,7 +17,9 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import include, path
+from rest_framework.authtoken.views import obtain_auth_token
 from rest_framework.routers import DefaultRouter
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 import first_project.admin_health
 from EntrepriseApp.views import RegistrationView
@@ -38,4 +40,8 @@ urlpatterns = [
     path("comptes/", include("django.contrib.auth.urls")),
     path("comptes/registration", RegistrationView.as_view(), name="registration"),
     path("api/", include(router.urls)),
+    path("api-auth/", include("rest_framework.urls")),
+    path("api/auth/token/", obtain_auth_token),
+    # path("api/auth/jwt", TokenObtainPairView.as_view()),
+    # path("api/auth/jwt/refresh/", TokenRefreshView.as_view()),
 ]
