@@ -1,11 +1,9 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import ValidationError
-from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from EntrepriseApp.mixins import TransporteurRequisMixin
-from EntrepriseApp.models import Entreprise
 from ExpeditionsApp.models import Expedition
 from VehiculesApp.models import Vehicules
 

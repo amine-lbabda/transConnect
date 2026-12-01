@@ -17,12 +17,16 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import include, path
+from rest_framework.routers import DefaultRouter
 
 import first_project.admin_health
 from EntrepriseApp.views import RegistrationView
+from ExpeditionsApp.views_api import ExpeditionViewSet
 
 from .views import homies, homiesNames
 
+router = DefaultRouter()
+router.register("expeditions", ExpeditionViewSet)
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", homies, name="home"),
@@ -33,4 +37,5 @@ urlpatterns = [
     path("entreprises/", include("EntrepriseApp.urls")),
     path("comptes/", include("django.contrib.auth.urls")),
     path("comptes/registration", RegistrationView.as_view(), name="registration"),
+    path("api/", include(router.urls)),
 ]
