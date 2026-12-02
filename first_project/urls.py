@@ -42,6 +42,6 @@ urlpatterns = [
     path("api/", include(router.urls)),
     path("api-auth/", include("rest_framework.urls")),
     path("api/auth/token/", obtain_auth_token),
-    # path("api/auth/jwt", TokenObtainPairView.as_view()),
-    # path("api/auth/jwt/refresh/", TokenRefreshView.as_view()),
+    path("api/auth/jwt", TokenObtainPairView.as_view()),
+    path("api/auth/jwt/refresh/", TokenRefreshView.as_view()),
 ]

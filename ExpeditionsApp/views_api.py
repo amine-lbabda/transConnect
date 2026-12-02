@@ -14,6 +14,12 @@ class ExpeditionViewSet(viewsets.ModelViewSet):
     def get_permissions(self):
         if self.action == "create":
             return [IsAuthenticated(), IsChargeur()]
+        elif (
+            self.action == "update"
+            or self.action == "partial_update"
+            or self.action == "destroy"
+        ):
+            return [IsAuthenticated(), IsOwnerEntrepriseOrAdmin()]
         return [IsAuthenticated()]
 
     def perform_create(self, serializer):
